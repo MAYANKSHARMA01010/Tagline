@@ -20,7 +20,7 @@ export const meals: Meal[] = [
     minutes: 25,
     veg: true,
     tag: "Comfort in a bowl",
-    image: require("../assets/meals/rajma.jpg"),
+    image: require("../../assets/meals/rajma.jpg"),
   },
   {
     id: "thali",
@@ -31,7 +31,7 @@ export const meals: Meal[] = [
     minutes: 25,
     veg: true,
     tag: "A proper dinner",
-    image: require("../assets/meals/thali.jpg"),
+    image: require("../../assets/meals/thali.jpg"),
   },
   {
     id: "biryani",
@@ -42,7 +42,7 @@ export const meals: Meal[] = [
     minutes: 30,
     veg: false,
     tag: "Table favourite",
-    image: require("../assets/meals/biryani.jpg"),
+    image: require("../../assets/meals/biryani.jpg"),
   },
   {
     id: "wrap",
@@ -53,7 +53,7 @@ export const meals: Meal[] = [
     minutes: 20,
     veg: true,
     tag: "Between classes",
-    image: require("../assets/meals/wrap.jpg"),
+    image: require("../../assets/meals/wrap.jpg"),
   },
 ];
 export const pickupPoints = [

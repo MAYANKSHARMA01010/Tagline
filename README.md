@@ -37,12 +37,34 @@ All campuses, restaurants, people, fees, menus and status updates are illustrati
 
 The user-approved design direction was consulted with Stitch and assessed using Impeccable. See `PRODUCT.md`, `DESIGN.md` and `.stitch/metadata.json`. Material controls, safe areas, Android Back handling and responsive navigation support the native-first prototype. Web screenshots are browser evidence only, not native device verification.
 
-## Source
+## Project structure
 
-- `App.tsx`: screens, state, local persistence, demo interactions.
-- `src/data.ts`: typed synthetic meals, pickup points and pricing helpers.
-- `src/theme.ts`: Paper theme.
-- `global.css`, `tailwind.config.js`, `metro.config.js`: NativeWind setup.
-- `tests/journey.spec.ts`: end-to-end journey and discovery tests.
+```text
+App.tsx                    # Expo entry, fonts and application providers
+src/
+  application/CampusTableApp.tsx    # Responsive shell and navigation
+  screens/                 # Meals, table and pickup screens
+  components/              # Shared views and demo dialogs
+  hooks/useCampusTable.ts  # State, persistence and demo actions
+  data/meals.ts            # Synthetic meals, pickup points and price helpers
+  theme/                   # Paper theme, colours and shared styles
+  types/                   # Shared TypeScript types and declarations
+  utils/currency.ts        # Currency formatting
+assets/                    # Bundled food photos and Expo icons
+tests/                    # Browser journey tests
+docs/
+  deployment.md            # Hosting, releases and rollback
+  verification.md          # Verification evidence and limitations
+  submission/              # Video script and research checklist
+```
+
+Root-level Expo, TypeScript, Metro, Babel, NativeWind and Vercel config files stay at the root because their tools discover them there. `PRODUCT.md` and `DESIGN.md` remain the product/design context entry points.
+
+## Documentation
+
+- [Deployment](docs/deployment.md)
+- [Verification](docs/verification.md)
+- [Video script](docs/submission/video-script.txt)
+- [Research checklist](docs/submission/research-checklist.txt)
 
 Competition materials should be shared in accordance with the organiser's rules. This project is an independent student competition concept and does not claim official Swiggy affiliation.

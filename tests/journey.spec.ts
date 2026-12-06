@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 test("student finds a backup, joins a table, confirms and collects a simulated order", async ({
   page,
 }) => {
@@ -57,8 +57,6 @@ test("desktop discovery and search empty state", async ({ page }) => {
     path: "artifacts/meals-desktop.png",
     fullPage: true,
   });
-  await page
-    .getByLabel("Search meals", { exact: true })
-    .fill("no-such-meal");
+  await page.getByLabel("Search meals", { exact: true }).fill("no-such-meal");
   await expect(page.getByText("No meals match just yet")).toBeVisible();
 });
