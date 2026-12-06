@@ -2,9 +2,27 @@
 
 ## Architecture
 
-Campus Table is an Expo React Native app exported as a static web application. Vercel serves HTML, JavaScript, local fonts and food images over HTTPS. AsyncStorage persists demo state in each visitor's browser. There is no API server, shared database, production authentication or AI model.
+Campus Table is an Expo React Native app exported as a static web application. The prepared Vercel configuration can serve HTML, JavaScript, local fonts and food images over HTTPS. AsyncStorage persists demo state in each visitor's browser. There is no API server, shared database, production authentication or AI model.
 
 Render, Neon and Hugging Face are not required for the current prototype. Adding them would not turn the simulated ordering flow into a live service. A real service needs a separate backend and authorised Swiggy integrations.
+
+## Actual deployment status (6 December 2026)
+
+The code is pushed to GitHub. No successful cloud deployment or public app URL has been verified. Vercel's import screen is blocked at its authenticator/passkey identity verification step. The private deployment copy is requested but not confirmed created. Do not treat the planned account/repository below as a live deployment.
+
+Local preview: http://localhost:8085 (only while the local server runs).
+Source repository: https://github.com/MAYANKSHARMA01010/Tagline
+
+| Service | Actual use |
+| --- | --- |
+| GitHub | Source code and documentation pushed |
+| Vercel | Configured locally, import attempted, verification pending |
+| Render | Not used, no backend deployed |
+| Neon / Firebase / Supabase | Not used, no cloud database |
+| Hugging Face | Not used, no model or Space deployed |
+| AsyncStorage | Browser-local demo progress, not a shared database |
+| Swiggy MCP / payment gateway | Not connected, flows are simulated |
+| Android / iOS distribution | No APK, TestFlight or store release |
 
 ## Repositories and account
 

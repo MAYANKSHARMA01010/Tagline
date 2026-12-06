@@ -135,7 +135,7 @@ export function CampusTableApp() {
               </View>
             </View>
           </ScrollView>
-          {tab === "meals" && <MealsScreen model={model} /> && (
+          {tab === "meals" && count > 0 && (
             <View style={[s.cartBar, { paddingHorizontal: wide ? 40 : 20 }]}>
               <View>
                 <Text style={[s.bold, { color: "white" }]}>

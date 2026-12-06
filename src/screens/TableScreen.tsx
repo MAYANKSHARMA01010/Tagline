@@ -29,6 +29,7 @@ export function TableScreen({ model }: { model: CampusTableModel }) {
     go,
     copy,
     share,
+    reset,
   } = model;
   return (
     <>
@@ -57,6 +58,11 @@ export function TableScreen({ model }: { model: CampusTableModel }) {
             <Text style={[s.body, { color: c.orange, marginVertical: 12 }]}>
               This demo session ended. Start a fresh table to continue.
             </Text>
+          )}
+          {!seconds && !order && (
+            <Button mode="outlined" onPress={reset}>
+              Start a new table
+            </Button>
           )}
           <View style={s.invite}>
             <View>

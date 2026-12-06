@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Clipboard from "expo-clipboard";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BackHandler, Share, useWindowDimensions } from "react-native";
 import {
   Cart,
@@ -33,7 +33,13 @@ export function useCampusTable() {
   const [order, setOrder] = useState<Order | null>(null);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [seconds, setSeconds] = useState(18 * 60 + 42);
+  const sessionDuration = (18 * 60 + 42) * 1000;
+  const [expiresAt, setExpiresAt] = useState(
+    () => Date.now() + sessionDuration,
+  );
+  const [now, setNow] = useState(Date.now);
+  const seconds = Math.max(0, Math.ceil((expiresAt - now) / 1000));
+  const placing = useRef(false);
 
   useEffect(() => {
     AsyncStorage.getItem("campus-table-v1")
@@ -41,6 +47,39 @@ export function useCampusTable() {
         if (raw) {
           try {
             const s = JSON.parse(raw);
+            if (!s || typeof s !== "object" || Array.isArray(s))
+              throw new Error("Invalid saved demo");
+            if (s.cart && (typeof s.cart !== "object" || Array.isArray(s.cart)))
+              throw new Error("Invalid cart");
+            if (
+              s.cart &&
+              Object.entries(s.cart).some(
+                ([id, quantity]) =>
+                  !meals.some((meal) => meal.id === id) ||
+                  !Number.isInteger(quantity) ||
+                  Number(quantity) < 0,
+              )
+            )
+              throw new Error("Invalid cart quantities");
+            if (
+              s.order &&
+              (!Number.isInteger(s.order.stage) ||
+                s.order.stage < 0 ||
+                s.order.stage > 3)
+            )
+              throw new Error("Invalid order status");
+            if (
+              s.pickup &&
+              !pickupPoints.some((point) => point.id === s.pickup)
+            )
+              throw new Error("Invalid pickup");
+            if (
+              s.hostel &&
+              !["Maple Hostel", "Cedar Hostel"].includes(s.hostel)
+            )
+              throw new Error("Invalid hostel");
+            if (Number.isFinite(s.expiresAt)) setExpiresAt(s.expiresAt);
+            setNow(Date.now());
             setCart(s.cart || {});
             setJoined(!!s.joined);
             setPickup(s.pickup || "north");
@@ -60,11 +99,11 @@ export function useCampusTable() {
     if (ready)
       AsyncStorage.setItem(
         "campus-table-v1",
-        JSON.stringify({ cart, joined, pickup, hostel, order }),
+        JSON.stringify({ cart, joined, pickup, hostel, order, expiresAt }),
       ).catch(() => {});
-  }, [cart, joined, pickup, hostel, order, ready]);
+  }, [cart, joined, pickup, hostel, order, expiresAt, ready]);
   useEffect(() => {
-    const t = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000);
+    const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
@@ -112,14 +151,36 @@ export function useCampusTable() {
     setCart({});
     setJoined(false);
     setOrder(null);
-    setSeconds(18 * 60 + 42);
+    setExpiresAt(Date.now() + sessionDuration);
+    setNow(Date.now());
+    setQuery("");
+    setBudget(0);
+    setVeg(false);
+    setCode("");
+    setCodeError("");
+    setPickup("north");
     setDialog(null);
     go("meals");
     notify("A fresh table is ready.");
   };
   const place = async () => {
+    if (placing.current || order || !count) return;
+    if (Date.now() >= expiresAt) {
+      setDialog(null);
+      go("table");
+      notify("This table has expired. Start a new table to continue.");
+      return;
+    }
+    placing.current = true;
     setBusy(true);
     await new Promise((r) => setTimeout(r, 650));
+    if (Date.now() >= expiresAt) {
+      placing.current = false;
+      setBusy(false);
+      setDialog(null);
+      notify("This table has expired. Start a new table to continue.");
+      return;
+    }
     setOrder({
       cart: { ...cart },
       joined,
@@ -129,6 +190,7 @@ export function useCampusTable() {
     });
     setDialog(null);
     setBusy(false);
+    placing.current = false;
     go("pickup");
   };
   const copy = async () => {
@@ -182,7 +244,6 @@ export function useCampusTable() {
     busy,
     setBusy,
     seconds,
-    setSeconds,
     count,
     subtotal,
     fee,

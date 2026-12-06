@@ -32,6 +32,7 @@ export function DemoDialogs({ model }: { model: CampusTableModel }) {
     busy,
     count,
     total,
+    seconds,
     go,
     notify,
     reset,
@@ -140,7 +141,7 @@ export function DemoDialogs({ model }: { model: CampusTableModel }) {
             <Button
               mode="contained"
               loading={busy}
-              disabled={busy || !count}
+              disabled={busy || !count || !seconds}
               onPress={place}
               style={{ marginTop: 20 }}
               contentStyle={{ height: 52 }}
@@ -153,10 +154,12 @@ export function DemoDialogs({ model }: { model: CampusTableModel }) {
           <>
             <Text style={s.heading}>Start fresh?</Text>
             <Text style={s.body}>
-              This clears your meals, group and pickup progress on this device.
+              This clears your meals, filters, group and pickup progress on this
+              device. Your hostel stays selected.
             </Text>
             <Button
               mode="contained"
+              testID="confirm-demo-reset"
               onPress={reset}
               style={{ marginTop: 20 }}
               contentStyle={{ height: 50 }}

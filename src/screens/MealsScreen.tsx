@@ -62,6 +62,7 @@ export function MealsScreen({ model }: { model: CampusTableModel }) {
             onPress={() => {
               setQuery("");
               setBudget(150);
+              setVeg(false);
               notify("Showing meals under ₹150, including the demo fee.");
             }}
             style={{ alignSelf: "flex-start", marginTop: 20 }}

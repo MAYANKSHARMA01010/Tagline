@@ -70,7 +70,11 @@ export function PickupScreen({ model }: { model: CampusTableModel }) {
                 <View>
                   <Text style={s.small}>Demo estimate</Text>
                   <Text style={s.sectionTitle}>
-                    {order.stage >= 2 ? "Ready now" : "25–35 min"}
+                    {order.stage === 3
+                      ? "Collected"
+                      : order.stage === 2
+                        ? "Ready now"
+                        : "25–35 min"}
                   </Text>
                 </View>
               </View>
@@ -128,7 +132,11 @@ export function PickupScreen({ model }: { model: CampusTableModel }) {
             <View style={s.pickupCode}>
               <Text style={s.sectionTitle}>Your pickup code</Text>
               <Text style={s.bigCode}>4826</Text>
-              <Text style={s.body}>Show this at {point.name}.</Text>
+              <Text style={s.body}>
+                {order.stage === 3
+                  ? `Collected at ${point.name}.`
+                  : `Show this at ${point.name}.`}
+              </Text>
               <Text style={s.small}>Demo order CT-1042</Text>
             </View>
             <View style={{ marginTop: 20 }}>
@@ -161,7 +169,9 @@ export function PickupScreen({ model }: { model: CampusTableModel }) {
               </Button>
             )}
             <Text style={[s.small, { marginTop: 12, textAlign: "center" }]}>
-              Use the button to advance this demo.
+              {order.stage < 3
+                ? "Use the button to advance this demo."
+                : "Demo complete. Start a new table to order again."}
             </Text>
           </View>
         </View>
