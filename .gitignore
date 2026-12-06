@@ -46,3 +46,11 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# Expo and verification output
+.expo/
+dist/
+web-dist/
+test-results/
+playwright-report/
+artifacts/

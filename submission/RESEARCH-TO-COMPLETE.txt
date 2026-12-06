@@ -1,0 +1,35 @@
+REQUIRED BEFORE FINAL SUBMISSION
+
+Team name: [add]
+College: [add]
+Team leader email: [same as registration]
+Actual campus and hostel: [add]
+
+Research plan (proposed, not completed):
+Interview 10–15 students across hostels, budgets and academic years. Ask about their last actual mess-backup meal, group-order experience and campus pickup. Avoid leading questions.
+With consent, speak to delivery partners and a campus security/administration representative about handoff restrictions.
+Run a short survey after interviews. Report the actual sample and recruitment method. Do not imply a convenience sample represents all Indian students.
+Test the prototype with at least 5 students. Record whether they can find a meal within budget, join a table and choose a pickup without help.
+
+Evidence to add to Slide 1:
+Actual sample size, dates and recruitment method.
+Number reporting each friction, with the denominator.
+One anonymised quote with permission.
+The specific change that research caused in the solution.
+
+Evidence to add to Slide 4:
+Reachable campus population, observed ordering frequency and an incremental-order assumption.
+Verified or clearly assumed contribution per order. Do not confuse order value with Swiggy revenue or profit.
+Estimated integration, support and campus-operating costs, with a basis for each.
+
+Pilot approvals and open decisions:
+Campus gate permissions and pickup hours.
+Restaurant packaging and capacity.
+Responsibility for late arrivals, missing items and refunds.
+Live group membership, cart locking and payments.
+Swiggy MCP access and supported capabilities. Do not claim current integration.
+
+Files:
+Deck: five slides total. All [brackets] must be completed or removed before submission.
+Video: record the current prototype with the provided script.
+Form: confirm final deadline/time and video requirements directly.

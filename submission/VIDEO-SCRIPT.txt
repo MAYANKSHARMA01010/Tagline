@@ -1,0 +1,34 @@
+CAMPUS TABLE — PROTOTYPE VIDEO SCRIPT
+Suggested length: 2–3 minutes. This is our recommendation, not a verified competition duration limit.
+
+BEFORE RECORDING
+Open http://localhost:8085 or run npm run web in the project. Reset the demo. Use a mobile-width browser or an actual phone. Close notifications. All participants, prices and transactions are simulated.
+
+00:00–00:20 — THE PROBLEM
+Screen: Meals home and tonight's mess menu.
+Say: “Campus Table explores a familiar campus situation: your mess meal does not work for you, coordinating food with friends takes effort, and campus pickup can be confusing. Our hypothesis is that one connected flow can make these moments easier. We will validate this with students on our campus.”
+After research, replace the last sentence with a precise, verified finding and sample size.
+
+00:20–00:45 — MESS BACKUP
+Screen: Tap Find a mess backup. Explore budget and vegetarian filters. Add Rajma rice bowl.
+Say: “Students start with their budget. Prices and the illustrative delivery fee are visible before checkout. Here I choose a meal for ₹89, with a ₹12 demo fee, so my total is ₹101.”
+Do not suggest the Under ₹100 filter includes this ₹101 option.
+
+00:45–01:20 — HOSTEL BATCH
+Screen: View table. Join the demo group. Enter MAPLE24. Show friends and individual totals. Copy invite code if helpful.
+Say: “I can coordinate dinner with hostelmates while keeping my own selections and total clear. Aarav and Riya are sample participants. The prototype demonstrates an invite code and a shared-table view. Live multi-user syncing and separate payments are future integration work. We do not assume a group discount.”
+
+01:20–01:45 — CAMPUS PICKUP
+Screen: Choose Library Gate. Review demo order. Confirm.
+Say: “Before confirming, I choose an available campus pickup point and read the handoff instructions. This order is fully simulated. No payment is collected and no restaurant receives an order.”
+
+01:45–02:15 — HANDOFF
+Screen: Advance simulation to preparing, ready, then collected. Show code 4826 before collection.
+Say: “The pickup screen shows the meeting point, status and collection code. These controls advance the simulation so we can demonstrate the whole handoff. A live version would need confirmed campus permissions and actual order status integration.”
+
+02:15–02:35 — BUSINESS CASE
+Screen: Return to case slide or app summary.
+Say: “We propose testing one hostel and one restaurant first. We would measure completed orders, pickup waiting time, repeat usage and contribution after operating costs. We would expand only if students use it repeatedly and the economics work.”
+
+FINAL CHECK
+Research claims must match actual records. Keep the video link accessible to judges. Check the form for its actual video duration, file size and permission requirements. Share submitted material only in accordance with the organiser's rules.
